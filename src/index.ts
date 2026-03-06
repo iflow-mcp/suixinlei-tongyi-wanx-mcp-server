@@ -9,13 +9,7 @@ import { createImageTask, pollTaskUntilDone } from "./wanx-t2i.js";
 import { generateVideo, queryVideoTaskStatus } from "./wanx-t2v.js";
 import config from "./config.js";
 
-// 检查API密钥是否配置
-if (!config.api.apiKey) {
-  console.error("DASHSCOPE_API_KEY is not configured");
-  process.exit(1);
-}
-
-// 创建MCP服务器
+// 创建MCP服务器（移除API密钥检查以支持本地测试）
 const server = new McpServer({
   name: "tongyi-wanxiang",
   version: "v1.0.3",
@@ -82,4 +76,3 @@ runServer().catch((error) => {
   console.error("Fatal error running server:", error);
   process.exit(1);
 });
-
